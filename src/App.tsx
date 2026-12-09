@@ -75,6 +75,7 @@ export default function App() {
   const [convoyFlash, setConvoyFlash] = useState<{ good: GoodId; revenue: number } | null>(null);
   const [leaseOffer, setLeaseOffer] = useState<{ company: string; payout: number; seconds: number } | null>(null);
   const [mapKey, setMapKey] = useState(0);
+  const [newGameConfirm, setNewGameConfirm] = useState<{ country: string; existing: SaveState } | null>(null);
   const stateRef = useRef<SaveState | null>(null);
   stateRef.current = state;
 
@@ -146,13 +147,25 @@ export default function App() {
     };
   }, [screen]);
 
-  const startNew = (countryName: string) => {
+  const beginFresh = (countryName: string) => {
     const fresh = newGame(countryName);
     setState(fresh);
     setScreen('play');
     setMapKey((k) => k + 1);
+    setNewGameConfirm(null);
     saveGame(fresh);
     showToast(`Вы выбрали: ${COUNTRY_NAMES[countryName]?.ru ?? countryName}. Стартовый капитал: 200 монет!`);
+  };
+
+  const startNew = async (countryName: string) => {
+    // never silently overwrite an existing save — ask first
+    const existing = await loadGame();
+    setHasSave(!!existing);
+    if (existing) {
+      setNewGameConfirm({ country: countryName, existing });
+      return;
+    }
+    beginFresh(countryName);
   };
 
   const continueGame = async () => {
@@ -242,7 +255,13 @@ export default function App() {
   if (screen === 'auth') {
     return (
       <>
-        <AuthScreen onAuthed={() => setScreen('title')} />
+        <AuthScreen
+          onAuthed={() => {
+            // re-check the save AFTER login: at mount the user was not signed in yet
+            loadGame().then((s) => setHasSave(!!s));
+            setScreen('title');
+          }}
+        />
         <ReloadButton />
       </>
     );
@@ -273,6 +292,36 @@ export default function App() {
         <div style={{ flex: 1, minHeight: 0 }}>
           <CountryPicker onPick={startNew} onBack={() => setScreen('title')} />
         </div>
+        {newGameConfirm && (
+          <div className="modal-backdrop">
+            <div className="cartoon-panel modal-content" style={{ padding: 18, textAlign: 'center' }}>
+              <div style={{ fontSize: 36 }}>⚠️</div>
+              <div className="font-display" style={{ fontWeight: 800, fontSize: 19, margin: '8px 0' }}>
+                У вас уже есть игра
+              </div>
+              <div style={{ color: '#555', fontSize: 14, marginBottom: 14 }}>
+                У страны «{COUNTRY_NAMES[newGameConfirm.existing.player.countryName]?.ru ?? newGameConfirm.existing.player.countryName}»
+                уже есть прогресс. Начать заново за другую страну? Старый прогресс удалится навсегда.
+              </div>
+              <div style={{ display: 'flex', gap: 10 }}>
+                <button
+                  className="cartoon-btn green"
+                  style={{ flex: 1 }}
+                  onClick={() => beginFresh(newGameConfirm.country)}
+                >
+                  Начать заново
+                </button>
+                <button
+                  className="cartoon-btn red"
+                  style={{ flex: 1 }}
+                  onClick={() => setNewGameConfirm(null)}
+                >
+                  Отмена
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
