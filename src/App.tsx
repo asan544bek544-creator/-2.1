@@ -21,6 +21,50 @@ import { loadGame, saveGame, saveGameOnExit } from './game/save';
 type Screen = 'auth' | 'title' | 'pick' | 'play';
 type PanelTab = 'army' | 'production' | 'goods';
 
+function ReloadButton({ onDone }: { onDone?: () => void }) {
+  const [confirming, setConfirming] = useState(false);
+  if (!confirming) {
+    return (
+      <button
+        className="cartoon-btn small"
+        style={{ position: 'absolute', top: 60, left: 10, zIndex: 70, padding: '4px 10px', fontSize: 13 }}
+        title="Перезапустить игру"
+        onClick={() => setConfirming(true)}
+      >
+        🔄
+      </button>
+    );
+  }
+  return (
+    <div
+      className="cartoon-panel pop-in"
+      style={{ position: 'absolute', top: 60, left: 10, zIndex: 70, padding: 12, width: 220 }}
+    >
+      <div className="font-display" style={{ fontWeight: 800, fontSize: 14, marginBottom: 10, textAlign: 'center' }}>
+        Перезапустить игру?
+      </div>
+      <div style={{ fontSize: 12, color: '#555', textAlign: 'center', marginBottom: 10 }}>
+        Прогресс сохранён и не пропадёт
+      </div>
+      <div style={{ display: 'flex', gap: 8 }}>
+        <button
+          className="cartoon-btn small green"
+          style={{ flex: 1 }}
+          onClick={() => {
+            if (onDone) onDone();
+            else window.location.reload();
+          }}
+        >
+          Да
+        </button>
+        <button className="cartoon-btn small red" style={{ flex: 1 }} onClick={() => setConfirming(false)}>
+          Нет
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [screen, setScreen] = useState<Screen>('auth');
   const [state, setState] = useState<SaveState | null>(null);
@@ -196,16 +240,27 @@ export default function App() {
   };
 
   if (screen === 'auth') {
-    return <AuthScreen onAuthed={() => setScreen('title')} />;
+    return (
+      <>
+        <AuthScreen onAuthed={() => setScreen('title')} />
+        <ReloadButton />
+      </>
+    );
   }
 
   if (screen === 'title') {
-    return <TitleScreen onStartSingle={() => setScreen('pick')} hasSave={hasSave} onContinue={continueGame} />;
+    return (
+      <>
+        <TitleScreen onStartSingle={() => setScreen('pick')} hasSave={hasSave} onContinue={continueGame} />
+        <ReloadButton />
+      </>
+    );
   }
 
   if (screen === 'pick') {
     return (
       <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+        <ReloadButton />
         <div style={{ height: '45%' }}>
           <WorldMap
             key={`pick-${mapKey}`}
@@ -248,6 +303,9 @@ export default function App() {
           <span className="big-num" style={{ fontSize: 20 }}>{myTotal}</span>
         </div>
       </div>
+
+      {/* Restart button, top-left corner, progress-safe */}
+      <ReloadButton />
 
       {/* Leaderboard toggle */}
       <Leaderboard />

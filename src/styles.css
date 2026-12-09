@@ -28,6 +28,21 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* блокируем pull-to-refresh и системный свайп на всей странице,
+   кроме списков, которые прокручиваются сами */
+html {
+  overscroll-behavior: none;
+  touch-action: pan-x pan-y;
+}
+
+body {
+  overscroll-behavior: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
 html,
 body,
 #root {
