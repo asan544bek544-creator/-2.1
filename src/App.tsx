@@ -98,8 +98,9 @@ export default function App() {
           ...prev,
           player: { ...prev.player, units: { ...prev.player.units }, goods: { ...prev.player.goods } },
         };
-        // passive income (coins per second from production levels)
+        // passive income: +1/сек базово, плюс уровни производства
         const income =
+          1 +
           TAX_INCOME[next.player.taxLevel] +
           FARM_INCOME[next.player.farmLevel] +
           FACTORY_INCOME[next.player.factoryLevel];

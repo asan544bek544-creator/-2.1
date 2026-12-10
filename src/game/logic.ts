@@ -78,11 +78,12 @@ export function totalStrength(state: PlayerState): number {
 }
 
 export function passiveIncomePerTick(state: PlayerState): { coins: number; seconds: number } {
-  // returns coins per second
+  // +1/сек базовый доход, всегда; улучшения добавляются сверху
+  const base = 1;
   const tax = TAX_INCOME[state.taxLevel];
   const farm = FARM_INCOME[state.farmLevel];
   const factory = FACTORY_INCOME[state.factoryLevel];
-  return { coins: tax + farm + factory, seconds: 1 };
+  return { coins: base + tax + farm + factory, seconds: 1 };
 }
 
 export function slotBuyPrice(slotIndex: number): number {
