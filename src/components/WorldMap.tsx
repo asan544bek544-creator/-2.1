@@ -26,6 +26,8 @@ let geoCache: { features: any[]; pathStrings: string[]; centroids: Array<[number
 // Per-country ball tweaks: size and exact lon/lat anchor point
 const BALL_OVERRIDES: Record<string, { size?: number; lon?: number; lat?: number }> = {
   Turkey: { size: 8, lon: 35.2, lat: 39.1 },
+  India: { size: 8, lon: 79.2, lat: 22.8 },
+  'Saudi Arabia': { size: 8, lon: 45.0, lat: 24.0 },
 };
 
 async function loadTopo(): Promise<unknown> {
