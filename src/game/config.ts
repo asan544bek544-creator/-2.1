@@ -16,10 +16,10 @@ export const ARMY_BRANCHES: ArmyBranchDef[] = [
     name: 'Сухопутная армия',
     slots: [
       { id: 'land1', name: 'Солдаты', price: 1 },
-      { id: 'land2', name: 'Бронемашины', price: 2 },
-      { id: 'land3', name: 'Танки', price: 3 },
-      { id: 'land4', name: 'Ракеты', price: 4 },
-      { id: 'land5', name: 'Комплексы ПВО', price: 5 },
+      { id: 'land2', name: 'Бронемашины', price: 5 },
+      { id: 'land3', name: 'Танки', price: 10 },
+      { id: 'land4', name: 'Ракеты', price: 15 },
+      { id: 'land5', name: 'Комплексы ПВО', price: 20 },
     ],
   },
   {
@@ -27,10 +27,10 @@ export const ARMY_BRANCHES: ArmyBranchDef[] = [
     name: 'ВВС',
     slots: [
       { id: 'air1', name: 'Пилоты', price: 1 },
-      { id: 'air2', name: 'Истребители', price: 2 },
-      { id: 'air3', name: 'Штурмовики', price: 3 },
-      { id: 'air4', name: 'Бомбардировщики', price: 4 },
-      { id: 'air5', name: 'Ракетоносцы', price: 5 },
+      { id: 'air2', name: 'Истребители', price: 5 },
+      { id: 'air3', name: 'Штурмовики', price: 10 },
+      { id: 'air4', name: 'Бомбардировщики', price: 15 },
+      { id: 'air5', name: 'Ракетоносцы', price: 20 },
     ],
   },
   {
@@ -38,10 +38,10 @@ export const ARMY_BRANCHES: ArmyBranchDef[] = [
     name: 'Флот',
     slots: [
       { id: 'navy1', name: 'Моряки', price: 1 },
-      { id: 'navy2', name: 'Катера', price: 2 },
-      { id: 'navy3', name: 'Эсминцы', price: 3 },
-      { id: 'navy4', name: 'Крейсеры', price: 4 },
-      { id: 'navy5', name: 'Авианосцы', price: 5 },
+      { id: 'navy2', name: 'Катера', price: 5 },
+      { id: 'navy3', name: 'Эсминцы', price: 10 },
+      { id: 'navy4', name: 'Крейсеры', price: 15 },
+      { id: 'navy5', name: 'Авианосцы', price: 20 },
     ],
   },
 ];
