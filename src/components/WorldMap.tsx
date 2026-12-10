@@ -26,8 +26,9 @@ let geoCache: { features: any[]; pathStrings: string[]; centroids: Array<[number
 // Per-country ball tweaks: size and exact lon/lat anchor point
 const BALL_OVERRIDES: Record<string, { size?: number; lon?: number; lat?: number }> = {
   Turkey: { size: 8, lon: 35.2, lat: 39.1 },
-  India: { size: 8, lon: 79.2, lat: 22.8 },
-  'Saudi Arabia': { size: 8, lon: 45.0, lat: 24.0 },
+  India: { size: 8, lon: 78.8, lat: 23.5 },
+  China: { size: 8, lon: 103.5, lat: 34.5 },
+  'Saudi Arabia': { size: 8, lon: 45.0, lat: 24.2 },
 };
 
 async function loadTopo(): Promise<unknown> {
@@ -167,7 +168,7 @@ export default function WorldMap({ playerCountry, onSelectCountry }: WorldMapPro
                   strokeWidth={0.7}
                   onClick={(event) => {
                     event.stopPropagation();
-                    if (name) onSelectCountry(name);
+                    if (name && COUNTRY_NAMES[name]?.hero) onSelectCountry(name);
                   }}
                 />
               );
@@ -192,7 +193,7 @@ export default function WorldMap({ playerCountry, onSelectCountry }: WorldMapPro
                 }}
                 onClick={(e) => {
                   e.stopPropagation();
-                  onSelectCountry(b.name);
+                  if (b.name && COUNTRY_NAMES[b.name]?.hero) onSelectCountry(b.name);
                 }}
               >
                 <div style={{ transform: 'translate(-50%, -50%)' }}>

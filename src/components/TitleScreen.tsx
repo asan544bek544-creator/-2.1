@@ -73,7 +73,7 @@ export function CountryPicker({ onPick, onBack }: { onPick: (atlasName: string) 
   const all = useMemo(
     () =>
       Object.entries(COUNTRY_NAMES)
-        .filter(([k, v]) => !NON_SOVEREIGN.has(k)) // playable countries only
+        .filter(([k, v]) => v.hero && !NON_SOVEREIGN.has(k)) // only hero countries with a countryball
         .map(([k, v]) => ({ name: k, ...v }))
         .sort((a, b) => a.ru.localeCompare(b.ru, 'ru')),
     [],
@@ -119,7 +119,7 @@ export function CountryPicker({ onPick, onBack }: { onPick: (atlasName: string) 
         )}
       </div>
       <div style={{ padding: 12, textAlign: 'center', color: 'rgba(0,0,0,0.6)', fontSize: 13 }}>
-        Или выберите страну кликом по карте ниже
+        Доступны только страны с кантри-болами
       </div>
     </div>
   );
